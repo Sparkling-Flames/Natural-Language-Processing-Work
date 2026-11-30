@@ -1,16 +1,21 @@
 # 自然语言处理小组作业 · 剧本杀生成 Skill
 
-本项目使用第 15 组主题 **Duty Rota / Unknown Number / One Person Too Many**，目标是让通用指令模型根据人数、场景和基调生成可直接主持的游戏。课程要求和评分细则见[作业题面](Jubensha.md)。
+主题为 **Set 15 — Duty Rota / Unknown Number / One Person Too Many**。[作业要求](Jubensha.md)与[分工及推进流程](docs/workflow.md)。
 
-## 目前进度
+## 提交材料索引
 
-**已完成 Skill v0.1 和第一种输入的生成测试，正在积累 Q6 评估材料。** 四人夜间渡轮测试已保存[完整输入](runs/v0.1/01-ferry/input.md)与[首次输出《请五号听完》](runs/v0.1/01-ferry/game.md)。本次输出来自已有项目上下文的对话，尚未真人试玩。仓库另有[同输入两版本的对比评审](reviews/ferry-comparison.md)，版本 A 全文尚未归档。两个版本仍只计一种测试输入。
+1. [英文小组报告（Q1–Q7）](docs/report.md)
+2. [完整 Skill 目录](jubensha-generation/)，其中只有 SKILL.md。
+3. 五人写实悬疑观测站的[完整请求（含篇幅指令）](runs/v0.2/03-observatory/full-request.txt)和[生成游戏](runs/v0.2/03-observatory/game.md)。
 
-| 材料 | 用途与状态 |
-|---|---|
-| [SKILL.md v0.1](jubensha-generation/SKILL.md) | 当前可运行版本。将该文件与一份符合输入契约的输入一起交给模型即可。 |
-| [推进流程](docs/workflow.md) | 分工、六个阶段及交付物。 |
-| [观测站统一时间线](docs/observatory/timeline.md) | 五人写实悬疑示例的设计草案，记录事实、痕迹及发放轮次。 |
-| [观测站证据与终局](docs/observatory/evidence-and-endings.md) | 同一示例的推理和个人目标设计草案。两份材料均保留在 Skill 目录之外。 |
+## 生成与评估记录
 
-**下一步**用 v0.1 测试第二种合法输入，之后补足至少三种有实质差异的输入。保留实际失败、对应修订和复测结果。待完成的正式提交项包括 Q1–Q7 报告，以及最终版 Skill 对最终输入生成的完整游戏。
+| 版本 | 场景 | 文件 |
+|---|---|---|
+| [v0.1 基线](runs/v0.1/SKILL.md) | 四人渡轮，温情剧情 | [输入](runs/v0.1/01-ferry/input.md) · [《请五号听完》](runs/v0.1/01-ferry/game.md) · [用户确认的 Argon 版本《白鸥号最后的夜航》](runs/v0.1/01-ferry/argon-game.md) |
+| [v0.2](jubensha-generation/SKILL.md) | 四人渡轮复测 | [输入、原始生成和响应元数据](runs/v0.2/01-ferry/) |
+| v0.2 | 六人动物园，轻喜剧 | [输入、原始生成和响应元数据](runs/v0.2/02-zoo/) |
+| v0.2 | 五人观测站，写实悬疑 | [输入、原始生成和响应元数据](runs/v0.2/03-observatory/) |
+
+[用户确认的 Argon 对比评审](reviews/argon-comparison.md)仅作评审意见；实验判断与限制见报告 Q6。早前的 Gemini 评审已停用。观测站[时间线](docs/observatory/timeline.md)和[结局草案](docs/observatory/evidence-and-endings.md)是选题开发材料。三次评估用同一份 Skill、统一篇幅指令及各自的输入，均由网关返回 Argon 模型标识。动物园目录另存了同一输入的流式重试输出，未计为第四种输入。仓库记录文本评估，尚未进行真人试玩。
+
